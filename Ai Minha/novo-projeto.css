@@ -1,0 +1,244 @@
+/* ======= Vars ======= */
+:root{
+  /* Larguras principais */
+  --sidebar-w: 300px;   /* ajuste se quiser idêntico ao index */
+  --leftcol-w: 300px;   /* coluna “Novo projeto” */
+
+  /* Paleta azul marinho */
+  --np-bg: #0B1220;
+  --np-bg-2: #0E1629;
+  --np-bg-3: #0F1B34;
+
+  /* Linhas/efeitos */
+  --np-stroke: rgba(231,236,245,0.08);
+  --np-soft: rgba(231,236,245,0.06);
+  --np-text: #E7ECF5;
+  --np-muted: #A9B4C9;
+  --np-accent: #2F74FF;
+
+  --np-radius-xxl: 999px;
+  --np-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+/* ======= Base ======= */
+html,body{height:100%}
+body.np-body{
+  background: var(--np-bg);
+  color: var(--np-text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+.np-app{ display:flex; min-height:100vh; }
+
+/* ======= SIDEBAR FIXA (ESQ) + SCROLL INDIVIDUAL ======= */
+.np-sidebar{
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  z-index: 60;
+
+  width: var(--sidebar-w);
+  height: 100vh;
+
+  background: color-mix(in oklab, var(--np-bg-2) 95%, transparent);
+  border-right: 1px solid var(--np-stroke);
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden; /* casca não rola */
+}
+
+/* Popovers dos botões do topo */
+.sb-popover{
+  position: absolute;
+  top: 46px;           /* logo abaixo dos botões */
+  right: 10px;         /* alinha à direita do topo */
+  min-width: 200px;
+  background: var(--np-bg-2);
+  border: 1px solid var(--np-stroke);
+  border-radius: 12px;
+  box-shadow: var(--np-shadow);
+  padding: 6px;
+}
+.sb-pop-item{
+  display:block;
+  width: 100%;
+  text-align:left;
+  background: transparent;
+  border: 0;
+  color: var(--np-text);
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.sb-pop-item:hover{ background: var(--np-soft); }
+.sb-pop-sep{ border:0; height:1px; background: var(--np-stroke); margin: 6px 0; }
+.sb-pop-check{ display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; color:var(--np-text); }
+.sb-pop-check:hover{ background: var(--np-soft); }
+
+/* Topo e busca */
+.np-rb-top{ position:relative; display:flex; align-items:center; justify-content:space-between; padding:12px 14px 8px; }
+.np-rb-search{ padding:0 10px; }
+.np-rb-searchbox{ display:flex; align-items:center; gap:8px; padding:0 10px; height:40px; border-radius:12px; }
+.np-rb-searchinput{ flex:1; background:transparent; color:#fff; border:0; outline:none; font-size:14px; }
+
+/* Área rolável (apenas ela tem overflow) */
+.np-rb-nav{
+  padding:10px 8px 12px;
+  overflow-y: auto;      /* ← scroll individual */
+  flex: 1;
+}
+.np-rb-section{ margin:16px 10px 6px; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,.6); }
+.np-rb-subtitle{ margin:8px 10px 2px; font-size:11px; color:rgba(255,255,255,.5); }
+.np-rb-list{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.np-rb-link{ display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:12px; color:rgba(255,255,255,.85); text-decoration:none; }
+.np-rb-link:hover{ background: rgba(255,255,255,.05); }
+.np-rb-link--active{ background: rgba(255,255,255,.05); color:#fff; }
+.np-rb-dot{ margin-left:auto; width:8px; height:8px; border-radius:50%; background:#6366f1; }
+.np-rb-footer{ margin-top:auto; padding:10px 12px; text-align:right; font-size:12px; color:rgba(255,255,255,.6); }
+
+/* ======= ÁREA PRINCIPAL ======= */
+.np-main-area{
+  margin-left: var(--sidebar-w);              /* libera espaço da sidebar fixa */
+  display: grid;
+  grid-template-columns: var(--leftcol-w) 1fr;
+  width: calc(100% - var(--sidebar-w));
+}
+
+/* Coluna “Novo projeto” */
+.np-left-panel{
+  border-right:1px solid var(--np-stroke);
+  background:linear-gradient(180deg,var(--np-bg-2),var(--np-bg));
+  min-height:100vh;
+  display:flex; flex-direction:column;
+}
+.np-left-header{ padding:18px 16px 10px }
+.np-title{ font-size:16px; font-weight:600; letter-spacing:.2px; }
+
+/* Tabs (Arquivos/Conversas) */
+.np-tabs{
+  display:flex; gap:18px;
+  padding:8px 10px 6px;
+  border-bottom:1px solid var(--np-stroke);
+}
+.np-tab{
+  appearance:none; border:0; cursor:pointer;
+  background:transparent; color:var(--np-muted);
+  padding:10px 0; font-size:13px; position:relative;
+}
+.np-tab.is-active{ color:var(--np-text); }
+.np-tab.is-active::after{
+  content:""; position:absolute; left:0; right:0; bottom:-7px; height:2px;
+  background:#fff; opacity:.85; border-radius:2px;
+}
+
+/* Conteúdo da coluna */
+.np-panel-content{ padding:10px 8px 16px; }
+
+.np-card{
+  display:flex; align-items:center; gap:10px;
+  background:var(--np-soft);
+  border:1px solid var(--np-stroke);
+  border-radius:14px; padding:12px;
+  box-shadow:var(--np-shadow);
+}
+.np-card + .np-card{ margin-top:10px; }
+.np-card-icon{ width:28px; height:28px; display:grid; place-items:center; background:var(--np-bg-3); border-radius:8px; }
+.np-card-title{ font-size:14px; font-weight:600; }
+.np-card-desc{ font-size:12.5px; color:var(--np-muted); margin-top:2px; }
+.np-card-kebab{ margin-left:auto; background:transparent; border:0; color:var(--np-muted); cursor:pointer; font-size:16px; }
+
+.np-attach-pill{
+  margin:10px 2px 10px; width:100%; height:40px; border-radius:999px;
+  background: var(--np-bg-2); border:1px solid var(--np-stroke);
+  color: var(--np-text); display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer;
+}
+.np-empty{ margin-top:10px; padding:28px 16px; border-radius:14px; border:1px solid var(--np-stroke); text-align:center; }
+.np-empty-icon{ font-size:22px; opacity:.9; margin-bottom:8px; }
+.np-empty-title{ font-weight:700; margin-bottom:6px; }
+.np-empty-desc{ color:var(--np-muted); font-size:13px; line-height:1.45; }
+
+/* Canvas central */
+.np-canvas{
+  position:relative; min-height:100vh;
+  background: radial-gradient(1200px 600px at 70% 30%, rgba(47,116,255,0.08), transparent 60%), var(--np-bg);
+}
+.np-canvas-inner{ position:absolute; inset:0; }
+
+/* ======= COMPOSER FIXO (65% da largura útil e centralizado) ======= */
+/* Largura útil = viewport - sidebar - coluna “Novo projeto” */
+.np-composer-bar{
+  --work-w: calc(100vw - var(--sidebar-w) - var(--leftcol-w));
+  --comp-w: calc(var(--work-w) * 0.65);
+
+  position: fixed;
+  width: var(--comp-w);
+  left: calc(
+    var(--sidebar-w) + var(--leftcol-w) +
+    (var(--work-w) - var(--comp-w)) / 2
+  );
+  right: auto;
+  bottom: 7px;
+  z-index: 50;
+
+  display:flex; align-items:center; gap:10px;
+  height:54px; padding:0 10px 0 12px;
+
+  background: var(--np-bg-2);
+  border:1px solid var(--np-stroke);
+  border-radius: var(--np-radius-xxl);
+  box-shadow: 0 8px 24px rgba(0,0,0,.45);
+}
+.np-cp-btn{
+  width:40px; height:40px; display:grid; place-items:center;
+  border-radius:999px; background:transparent; border:1px solid transparent;
+  color:var(--np-muted); cursor:pointer;
+}
+.np-cp-btn:hover{ color:var(--np-text); background:var(--np-soft); border-color:var(--np-stroke); }
+.np-cp-input{
+  flex:1; height:42px; padding:0 12px;
+  background:transparent; border:0; color:var(--np-text); outline:none; font-size:14px;
+}
+.np-cp-input::placeholder{ color:var(--np-muted); }
+.np-cp-mode{ position:relative; }
+.np-cp-mode-btn{
+  display:flex; align-items:center; gap:6px;
+  height:40px; padding:0 12px; border-radius:999px;
+  background:transparent; border:1px solid var(--np-stroke);
+  color:var(--np-text); cursor:pointer;
+}
+.np-cp-mode-menu{
+  position:absolute; right:0; bottom:48px; min-width:170px;
+  background:var(--np-bg-2); border:1px solid var(--np-stroke);
+  border-radius:12px; box-shadow:var(--np-shadow);
+  padding:6px; list-style:none; margin:0;
+}
+.np-cp-mode-menu li{ padding:8px 10px; border-radius:8px; color:var(--np-text); cursor:pointer; }
+.np-cp-mode-menu li[aria-selected="true"]{ background:var(--np-soft); }
+.np-cp-send{
+  width:40px; height:40px; display:grid; place-items:center;
+  border-radius:999px; background:var(--np-soft);
+  border:1px solid var(--np-stroke); color:var(--np-text); cursor:pointer;
+}
+
+/* Evita conteúdo ficar escondido atrás do composer */
+body{ padding-bottom:78px; }
+
+/* ======= Responsividade ======= */
+@media (max-width: 1220px){
+  :root{ --leftcol-w: 280px; }
+}
+@media (max-width: 980px){
+  .np-sidebar{ display:none; }
+  .np-main-area{
+    margin-left: 0;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+  .np-left-panel{ display:none; }
+  .np-composer-bar{
+    --work-w: 100vw;
+    --comp-w: calc(var(--work-w) * 0.94);
+    left: calc((var(--work-w) - var(--comp-w)) / 2);
+    bottom: 8px;
+  }
+}

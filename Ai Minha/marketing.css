@@ -1,0 +1,247 @@
+/* ===========================
+   Marketing — estilos
+   =========================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+:root{
+  --bg-body:#050609;
+  --navy:#0b1022;              /* opcional para outras áreas */
+  --panel:#060913;             /* cor da barra de personalização + canvas */
+  --panel-soft:#0f1320;
+  --stroke:rgba(255,255,255,.08);
+  --stroke-2:rgba(255,255,255,.14);
+  --text:#e8ebff;
+  --rail:#3e45ff;
+  --rail-2:#5b62ff;
+}
+
+html,body{
+  height:100%;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(62,84,255,.22), transparent 40%),
+    radial-gradient(800px 400px at 10% -12%, rgba(57,188,255,.14), transparent 38%),
+    var(--bg-body);
+  color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+}
+
+.thin-scroll::-webkit-scrollbar{ width:8px }
+.thin-scroll::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.08); border-radius:8px }
+
+/* ====== canvas azul-marinho: MESMA cor da personalização ====== */
+.marketing-canvas{ background: var(--panel); }
+
+/* ====== painel direito ====== */
+.marketing-panel{
+  background:#060913;
+  padding:16px 16px 22px;
+  border-left:1px solid var(--stroke);
+  overflow:auto;
+}
+.panel-content{ position:relative; z-index:1 }
+
+/* labels / grupos */
+.mp-group{ margin-bottom:12px }
+.mp-label{
+  display:block; color:#b9c3ff; font-size:12px; letter-spacing:.02em;
+  text-transform:lowercase; margin-bottom:6px
+}
+
+/* componentes base */
+.mp-select,
+.mp-input-with-icon,
+.mp-textarea{
+  width:100%; max-width:100%;
+  background:var(--panel-soft);
+  border:1px solid var(--stroke);
+  border-radius:12px;
+}
+
+/* select */
+.mp-select{
+  position:relative; height:48px;
+  display:flex; align-items:center; gap:10px; padding:0 12px;
+}
+.mp-select .chevron{ margin-left:auto; color:#cbd2ff; opacity:.85 }
+.mp-select select{
+  appearance:none; background:transparent; border:0; outline:0;
+  color:#e9ecff; font-weight:600; width:100%;
+}
+
+/* upload + inputs em coluna */
+.pair-grid{ display:grid; grid-template-columns:108px 1fr; gap:12px; margin-bottom:12px; min-width:0 }
+.mp-upload{
+  background:#e6e9ff0f; border:1px dashed var(--stroke-2);
+  border-radius:12px; display:grid; place-items:center; color:#e9ecff;
+}
+.mp-upload-tall{ width:108px; height:108px }
+.mp-upload i{ font-size:22px }
+
+.pair-col{ display:grid; gap:12px; width:100%; min-width:0 }
+.mp-input-with-icon{
+  display:flex; align-items:center; gap:8px; padding:0 10px; height:44px; overflow:hidden;
+}
+.mp-input-with-icon i{ color:#cbd2ff; flex:0 0 auto }
+.mp-input-with-icon input{
+  flex:1 1 auto; min-width:0; background:transparent; border:0; outline:0; color:#e9ecff; font-weight:500;
+}
+
+.ghost-ico{
+  flex:0 0 28px; width:28px; height:28px; border-radius:10px;
+  background:rgba(255,255,255,.08);
+  display:grid; place-items:center; color:#e9ecff; border:1px solid var(--stroke);
+}
+
+/* textarea */
+.mp-textarea{ color:#e9ecff; min-height:96px; padding:10px 12px; resize:vertical; margin:10px 0 14px }
+.mp-textarea-wide{ width:100%; max-width:100% }
+
+/* ====== mídia com VÍDEO de fundo — SEM hover/overlays ====== */
+.mp-media{
+  position:relative; overflow:hidden;
+  background:transparent;                /* deixa o vídeo aparecer 100% */
+  border:1px solid var(--stroke);
+  height:66px; border-radius:12px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  color:#e9ecff;
+}
+/* remove qualquer efeito de hover */
+.mp-media:hover{ background:transparent; filter:none; }
+
+/* vídeo sem filtros/sem opacidade */
+.has-video .media-bg{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; opacity:1; filter:none; transform:none;
+}
+/* garante que qualquer véu não apareça (caso exista no HTML) */
+.has-video .veil{ display:none !important; }
+
+.mp-media .ico{ font-size:18px; z-index:2 }
+.mp-media .txt{ font-size:12px; color:#e8ecff; z-index:2 }
+
+/* mini barras do select Estilo */
+.mini-bars{ display:inline-flex; gap:4px; margin-right:6px }
+.mini-bars i{ display:block; width:6px; height:14px; background:#cdd4ff; border-radius:2px; opacity:.85 }
+
+/* logo + paleta */
+.logo-palette-grid{ display:grid; grid-template-columns:90px 1fr; gap:14px; align-items:center }
+.mp-subtitle{ font-size:12px; color:#cdd4ff; margin-bottom:6px }
+
+.mp-logo-circle{
+  width:64px; height:64px; border-radius:9999px;
+  border:1px dashed var(--stroke-2);
+  background:#e6e9ff0f; color:#e9ecff;
+  display:grid; place-items:center;
+}
+.mp-palette-wide{
+  width:100%; height:64px; border-radius:9999px;
+  border:1px solid var(--stroke);
+  background:var(--panel-soft); color:#e9ecff;
+  display:flex; align-items:center; gap:10px; padding:0 16px;
+}
+
+/* ====== (antiga) prompt inferior — mantido para compatibilidade ====== */
+.prompt-bar{
+  position:fixed; left:256px; right:380px; bottom:10px;
+  display:flex; align-items:center; gap:10px; padding:0 18px; z-index:5
+}
+.prompt-input{
+  flex:1; height:46px; background:linear-gradient(90deg,#242a73,#3b2f8f);
+  border:1px solid rgba(255,255,255,.14); border-radius:14px; color:#fff; padding:0 14px; font-size:14px; outline:none
+}
+.prompt-send{
+  width:46px; height:46px; border-radius:14px; border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(180deg,#2e38c9,#1a2196); color:#fff; display:grid; place-items:center
+}
+@media (max-width:1024px){
+  .prompt-bar{ left:0; right:14px; }
+}
+
+/* ===========================================================
+   NOVA BARRA (idêntica à página VOZ) — usada no Marketing
+   =========================================================== */
+
+/* >>> Ajuste pedido: CENTRALIZADA entre sidebar (256px) e painel direito (380px) */
+.voice-bar-wrap{
+  position:fixed;
+  left:256px;         /* largura da sidebar */
+  right:380px;        /* largura do painel de personalização */
+  bottom:18px;
+  display:flex;
+  justify-content:center;
+  padding:0 16px;
+  z-index:50;
+}
+/* Quando o painel colapsar/empilhar, usar largura total (menos margens) */
+@media (max-width:1024px){
+  .voice-bar-wrap{
+    left:0;
+    right:14px;       /* pequena margem à direita no mobile/tablet */
+  }
+}
+
+.voice-bar{
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto auto;
+  align-items:center; gap:12px; background:#1a1e2a;
+  border:1px solid rgba(255,255,255,.10); height:58px; border-radius:9999px;
+  padding:0 14px; width:min(980px, calc(100% - 24px));
+  box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+.pill{ border-radius:9999px }
+
+/* Botões “flat” sem contorno/fundo */
+.flat{ background:transparent!important; border:none!important; box-shadow:none!important }
+.flat:focus{ outline:none }
+
+/* Ícone de clipe à esquerda */
+.clip{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:42px; height:42px; border-radius:9999px; color:#e9e9ee; opacity:.9
+}
+.clip:hover{ opacity:1 }
+
+/* Input */
+.voice-input{
+  width:100%; height:42px; border:none; outline:none; background:transparent;
+  color:#fff; font-size:15px; padding:0 6px
+}
+
+/* Modo + dropdown (flat) */
+.mode-wrap{ position:relative; display:flex; align-items:center }
+.mode-btn{
+  display:inline-flex; align-items:center; gap:6px; color:#fff; font-weight:600;
+  height:42px; padding:0 6px; border-radius:9999px; cursor:pointer
+}
+.mode-btn:hover{ opacity:.95 }
+
+.mode-menu{
+  position:absolute; right:0; bottom:52px; min-width:200px;
+  background:rgba(10,13,22,.95); border:1px solid rgba(255,255,255,.12);
+  border-radius:14px; padding:8px; box-shadow:0 16px 40px rgba(0,0,0,.5); z-index:60
+}
+.mode-menu button{
+  display:flex; align-items:center; gap:10px; width:100%; padding:10px 12px;
+  border-radius:10px; color:#fff; background:transparent; border:none; text-align:left; cursor:pointer
+}
+.mode-menu button:hover{ background:rgba(255,255,255,.08) }
+.hidden{ display:none }
+
+/* Botão redondo com equalizer (gravar/enviar áudio) */
+.mic-round{
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  width:46px; height:46px; border-radius:9999px;
+  border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.07); color:#fff
+}
+.mic-round:hover{ background:rgba(255,255,255,.12) }
+.mic-round.active{ border-color:#6366f1; background:rgba(99,102,241,.18) }
+
+/* Equalizer animado */
+.eq{ display:inline-flex; gap:3px; align-items:flex-end; height:16px }
+.eq i{ display:block; width:3px; background:#e9e9ee; border-radius:2px; height:6px; opacity:.85 }
+.mic-round.active .eq i{ animation:bars .9s ease-in-out infinite }
+.mic-round.active .eq i:nth-child(2){ animation-delay:.12s }
+.mic-round.active .eq i:nth-child(3){ animation-delay:.24s }
+@keyframes bars{ 0%,100%{ height:6px; opacity:.7 } 50%{ height:16px; opacity:1 } }

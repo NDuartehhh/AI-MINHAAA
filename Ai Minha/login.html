@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voyger — Login & Cadastro</title>
+  <link rel="stylesheet" href="login.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="shell">
+    <section class="card">
+      <div class="pane pane--left">
+        <div class="brand">voyger</div>
+
+        <h1 class="title">
+          <span>Start</span> your<br/>
+          perfect trip
+        </h1>
+
+        <div class="social-auth">
+          <button class="social" data-provider="apple" aria-label="Entrar com Apple">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 2c-.9.1-2 .5-2.6 1.2-.6.6-1.1 1.6-1 2.6 1-.1 2.1-.6 2.7-1.2.7-.6 1.1-1.6.9-2.6zM21 17.3c-.3.7-.7 1.4-1.1 2-.6.9-1.1 1.6-1.9 2.6-.8 1-1.9 2.2-3.2 2.2-1.2 0-1.6-.7-3-.7s-1.9.7-3.1.7c-1.3 0-2.3-1.1-3.1-2-1.7-1.9-3.1-5.3-1.3-7.6 1.1-1.4 2.8-2.2 4.5-2.2 1.2 0 2.3.8 3 .8.7 0 2-.9 3.5-.8.6 0 2.3.2 3.4 1.6-.1.1 1.4.8 1.3 3.4z"/></svg>
+          </button>
+          <button class="social" data-provider="google" aria-label="Entrar com Google">
+            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C34.7 31.9 30 35 24 35 16.3 35 10 28.7 10 21S16.3 7 24 7c3.8 0 7.3 1.4 10 3.8l5.7-5.7C35.9 1.9 30.2 0 24 0 10.7 0 0 10.7 0 24s10.7 24 24 24c12 0 22-8.7 23.7-20h-4.1z"/>
+              <path fill="#FF3D00" d="M6.2 14.1l6.6 4.8C14.7 14.6 18.9 12 24 12c3.8 0 7.3 1.4 10 3.8l5.7-5.7C35.9 1.9 30.2 0 24 0 14.6 0 6.4 5.4 2.3 13.2l3.9.9z"/>
+              <path fill="#4CAF50" d="M24 48c6 0 11.6-2.3 15.8-6l-7.3-6c-2.3 1.6-5.3 2.5-8.5 2.5-6 0-10.9-3.9-12.7-9.3l-6.7 5.2C7.7 42.6 15.2 48 24 48z"/>
+              <path fill="#1976D2" d="M47.7 20H24v8h13.7c-1.1 3.3-3.3 6.1-6.2 8l7.3 6C42.7 39.4 48 32.7 48 24c0-1.3-.1-2.6-.3-4z"/>
+            </svg>
+          </button>
+          <button class="social" data-provider="facebook" aria-label="Entrar com Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.1-3.1 2.9-3.1.8 0 1.6.1 1.6.1v1.8h-.9c-.9 0-1.2.5-1.2 1.1V12h2.2l-.4 3h-1.8v7A10 10 0 0 0 22 12z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="or">or</div>
+
+        <!-- Abas -->
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Login</button>
+          <button class="tab" data-tab="signup">Sign up</button>
+        </div>
+
+        <!-- LOGIN -->
+        <form id="loginForm" class="form active" autocomplete="on">
+          <label class="field">
+            <input type="email" id="loginEmail" placeholder="Email" required />
+          </label>
+          <label class="field with-eye">
+            <input type="password" id="loginPassword" placeholder="Password" required />
+            <button class="eye" type="button" aria-label="Mostrar senha" data-target="#loginPassword">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M12 4.5C6.5 4.5 2 12 2 12s4.5 7.5 10 7.5S22 12 22 12 17.5 4.5 12 4.5zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>
+              </svg>
+            </button>
+          </label>
+          <button class="cta" type="submit">Start</button>
+          <p class="hint">Don't have an account? <a href="#" id="goSignup">Create one</a></p>
+        </form>
+
+        <!-- CADASTRO -->
+        <form id="signupForm" class="form" autocomplete="on">
+          <label class="field">
+            <input type="text" id="suName" placeholder="Full name" required />
+          </label>
+          <label class="field">
+            <input type="date" id="suDob" placeholder="Date of birth" required />
+          </label>
+          <label class="field">
+            <input type="email" id="suGmail" placeholder="Gmail" pattern=".+@gmail\.com" required />
+          </label>
+          <label class="field">
+            <input type="tel" id="suPhone" placeholder="Phone number" required />
+          </label>
+          <label class="field with-eye">
+            <input type="password" id="suPass" placeholder="Password" required minlength="6"/>
+            <button class="eye" type="button" aria-label="Mostrar senha" data-target="#suPass">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M12 4.5C6.5 4.5 2 12 2 12s4.5 7.5 10 7.5S22 12 22 12 17.5 4.5 12 4.5zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>
+              </svg>
+            </button>
+          </label>
+          <label class="field with-eye">
+            <input type="password" id="suPass2" placeholder="Confirm password" required />
+            <button class="eye" type="button" aria-label="Mostrar senha" data-target="#suPass2">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M12 4.5C6.5 4.5 2 12 2 12s4.5 7.5 10 7.5S22 12 22 12 17.5 4.5 12 4.5zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>
+              </svg>
+            </button>
+          </label>
+          <button class="cta" type="submit">Create account</button>
+          <p class="hint">Already have an account? <a href="#" id="goLogin">Log in</a></p>
+        </form>
+      </div>
+
+      <div class="pane pane--right">
+        <div class="photo">
+          <!-- Vídeo de fundo -->
+          <video class="hero-video" src="l.mp4" autoplay muted loop playsinline></video>
+
+          <div class="pin pin--1">
+            <div class="dot"></div>
+            <div class="bubble">
+              <div class="icon" aria-hidden="true">🏠</div>
+              <div class="text">
+                <span>Garsia Village</span>
+                <strong>Villa Mexico</strong>
+              </div>
+            </div>
+          </div>
+          <div class="pin pin--2">
+            <div class="dot"></div>
+            <div class="bubble">
+              <strong>1,2 km</strong>
+              <span>left to your<br/>accommodation</span>
+            </div>
+          </div>
+          <div class="label-trail">Gringo Trail</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

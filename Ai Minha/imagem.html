@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>All-in-One AI • Imagem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- estilos globais do projeto (o mesmo style.css do index) -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- estilos específicos desta página -->
+  <link rel="stylesheet" href="imagem.css" />
+
+  <!-- ícones -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        crossorigin="anonymous" />
+</head>
+
+<script src="funcoes-img/modelos.js"></script>
+
+<body class="bg-[#050609] text-white">
+  <div class="min-h-screen grid grid-cols-[256px_1fr]">
+
+    <!-- ========== SIDEBAR (copiada do index) ========== -->
+    <aside class="hidden md:flex flex-col bg-side/95 backdrop-blur-sm border-r border-white/10 sticky top-0 h-screen">
+      <div class="px-4 pt-3 pb-2 flex items-center justify-between">
+        <button class="icon-btn focus-ring" aria-label="Abrir menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6h16M4 12h10M4 18h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button class="icon-btn focus-ring" aria-label="Preferências">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.4" />
+            <path
+              d="M19.4 15a1.6 1.6 0 0 0 .32 1.76l.08.1a1.9 1.9 0 0 1-2.69 2.69l-.1-.08A1.6 1.6 0 0 0 15 19.4l-.1.04a1.6 1.6 0 0 0-1 1.46V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-1-1.46l-.1-.04a1.6 1.6 0 0 0-1.76-.32l-.1.08A1.9 1.9 0 0 1 4.89 4.1l.1.08A1.6 1.6 0 0 0 7 4.6l.1-.04a1.6 1.6 0 0 0 1-1.46V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 1 1.46l.1.04a1.6 1.6 0 0 0 1.76.32l.1-.08A1.9 1.9 0 1 1 19.11 6l-.08.1A1.6 1.6 0 0 0 19.4 9l.04.1c.2.43.62.74 1.1.8H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.46 1l-.04.1Z"
+              stroke="currentColor" stroke-width="1.2" opacity=".38" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Busca -->
+      <div class="px-3">
+        <label for="sidebar-search" class="sr-only">Buscar</label>
+        <div class="flex items-center gap-2 surface bd rounded-xl px-3 h-10">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-white/70">
+            <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <input id="sidebar-search"
+                 class="flex-1 bg-transparent text-white/90 placeholder-white/55 text-sm focus:outline-none"
+                 placeholder="Buscar Ctrl+K" />
+        </div>
+      </div>
+
+      <!-- Navegação -->
+      <nav class="mt-4 px-2 text-sm thin-scroll overflow-y-auto">
+        <ul class="space-y-1">
+          <li>
+            <a href="index.html" class="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/5 text-white">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+              Bate-papo
+            </a>
+          </li>
+          <li>
+            <a href="voz.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 1 0-6 0v4a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="1.6" />
+                <path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              Voz
+            </a>
+          </li>
+          <li>
+            <a href="" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+                <rect x="13" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+                <rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" opacity=".55" />
+                <rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" opacity=".55" />
+              </svg>
+              Galeria
+              <span class="ml-auto h-2 w-2 rounded-full bg-brand"></span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Módulos -->
+        <div class="mt-5 px-1 text-white/60 uppercase tracking-wide text-[11px]">Módulos</div>
+        <ul class="mt-2 space-y-1">
+          <li>
+            <a href="imagem.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6" />
+                <path d="M5 16l4-5 4 5 6-7 4 7"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".6" />
+              </svg>
+              Imagem
+            </a>
+          </li>
+          <li>
+            <a href="video.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.6" />
+                <path d="M10 9l5 3.5-5 3.5V9z" fill="currentColor" />
+              </svg>
+              Vídeo
+            </a>
+          </li>
+          <li>
+            <a href="audio-fala.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 1 0-6 0v4a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="1.6" />
+                <path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              Áudio &amp; Fala
+            </a>
+          </li>
+          <li>
+            <a href="marketing.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 10h4l7-4v12l-7-4H4v-4Z"
+                      stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M15 9l5-3v12l-5-3V9Z"
+                      stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Marketing
+            </a>
+          </li>
+        </ul>
+
+        <!-- Projetos -->
+        <div class="mt-5 px-1 text-white/60 uppercase tracking-wide text-[11px]">Projetos</div>
+        <ul class="mt-2 space-y-1">
+          <li>
+            <a href="novo-projeto.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              Novo projeto
+            </a>
+          </li>
+          <li><a href="" class="block px-3 py-2 rounded-xl text-white/60 hover:bg-white/5">Ver todos</a></li>
+        </ul>
+
+        <!-- Histórico -->
+        <div class="mt-5 px-1 text-white/60 uppercase tracking-wide text-[11px]">Histórico</div>
+        <ul class="mt-2 space-y-1">
+          <li class="px-3 py-1 text-[11px] text-white/50">October</li>
+          <li><a href="" class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">Últimas notícias: política, sa...</a></li>
+          <li><a href="" class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">Design de Páginas Marketin...</a></li>
+          <li><a href="" class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">React Native Web IMC Calcu...</a></li>
+          <li class="px-3 pt-2 text-[11px] text-white/50">September</li>
+          <li><a href="" class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">Documentação Corporativa...</a></li>
+          <li><a href="" class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">Grok: tarefas, projetos e su...</a></li>
+          <li><a href="" class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">React Native App Interface F...</a></li>
+          <li><a href="" class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">Análise Humana com Excel...</a></li>
+          <li><a href="" class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">Dominando Lógica JavaScript...</a></li>
+          <li><a href="" class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">Edição de imagem: análise e...</a></li>
+          <li><a href="" class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">Estruturando HTML para La...</a></li>
+          <li><a href="" class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5">Ver todos</a></li>
+        </ul>
+
+        <div class="mt-auto p-3 text-right text-[12px] text-white/60">Privado</div>
+      </nav>
+
+      <div class="px-3 pb-4 flex justify-center">
+        <button id="theme-toggle" class="theme-toggle focus-ring" aria-label="Alternar tema">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.3" stroke="currentColor" stroke-width="1.5" />
+            <path
+              d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 0 1 11.21 3a7 7 0 1 0 9.79 9.79Z"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="knob"></span>
+        </button>
+      </div>
+    </aside>
+    <!-- ========== /SIDEBAR ========== -->
+
+    <!-- ========== CONTEÚDO PRINCIPAL ========== -->
+    <main class="img-page flex flex-col min-h-screen">
+      <div class="img-body flex flex-1 min-h-0">
+
+        <!-- ESQUERDA -->
+        <section class="img-main">
+          <!-- Barra de prompt -->
+          <div class="img-prompt-bar">
+            <input id="img-prompt-input" type="text" class="img-prompt-input"
+                   placeholder="cute 3d stitch, cinematic lighting, studio render" />
+            <div class="img-tabs">
+              <button class="img-tab active" data-prompt-tab="image">Image</button>
+              <button class="img-tab" data-prompt-tab="video">Video</button>
+              <button class="img-tab" data-prompt-tab="flow">Flow State</button>
+            </div>
+            <button class="img-generate-btn h-9 px-4">
+              <span>Generate</span>
+              <span class="text-xs bg-white/10 px-2 py-0.5 rounded-full">34</span>
+            </button>
+          </div>
+
+          <!-- alerta plano -->
+          <div class="img-plan-alert">
+            <span class="img-plan-icon">⚡</span>
+            <p>
+              You are currently on a free plan.
+              <b>Upgrade for priority generations, additional token credits, and much more!</b>
+            </p>
+            <button class="img-upgrade-btn">Upgrade</button>
+          </div>
+
+          <h2 class="img-gallery-title">Saturday, 19 April 2025</h2>
+
+          <!-- galeria -->
+          <div id="img-grid" class="img-grid">
+            <article class="img-card">
+              <img class="img-thumb"
+                   src="https://images.unsplash.com/photo-1584395630827-860eee694d7b?q=60&w=600"
+                   alt="" />
+              <div class="img-meta">
+                <h3 class="img-name">stitch minecraft</h3>
+                <p class="img-info">Leonardo Lightning · 1024 × 576 · Fast</p>
+              </div>
+            </article>
+            <article class="img-card">
+              <img class="img-thumb"
+                   src="https://images.unsplash.com/photo-1546436836-07a91091f160?q=60&w=601"
+                   alt="" />
+              <div class="img-meta">
+                <h3 class="img-name">stitch toy</h3>
+                <p class="img-info">Lucid Origin · 1024 × 1024 · Medium</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- DIREITA: barra de personalização -->
+        <section class="img-right-panel">
+          <!-- Model com vídeo de fundo -->
+          <div class="vmodel-wrapper">
+            <div class="vmodel-video-box">
+              <video class="vmodel-video" src="vídeo.mp4" autoplay muted loop></video>
+            </div>
+            <button class="vmodel-card" id="vmodel-card" type="button" aria-label="Selecionar modelo">
+              <span class="vmodel-mini">Model</span>
+              <div class="vmodel-value">
+                <span class="vmodel-value-text">Lucid Origin</span>
+                <i class="fa-solid fa-caret-down ml-auto opacity-80 text-[10px]"></i>
+              </div>
+            </button>
+          </div>
+
+          <!-- Prompt Enhance -->
+          <div class="vcard" data-dropdown="promptEnhance">
+            <div class="vcard-body">
+              <div class="vcard-title-row">
+                <span class="vcard-icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                <div>
+                  <p class="vcard-mini">Prompt Enhance</p>
+                  <p class="vcard-value">Auto</p>
+                </div>
+              </div>
+              <button class="vcard-caret" type="button"><i class="fa-solid fa-chevron-down"></i></button>
+            </div>
+
+            <!-- ABA / MENU -->
+            <div class="vcard-dropdown vcard-dropdown--prompt">
+              <button type="button"
+                      data-value="Auto"
+                      data-label-short="Auto"
+                      class="active">
+                <div class="v-option-main">
+                  <span class="v-option-title">Automatic</span>
+                  <span class="v-option-check"><i class="fa-solid fa-check"></i></span>
+                </div>
+                <p class="v-option-desc">
+                  Short prompts will be expanded. Long prompts will not be modified.
+                </p>
+              </button>
+
+              <button type="button" data-value="On">
+                <div class="v-option-main">
+                  <span class="v-option-title">On</span>
+                  <span class="v-option-check"><i class="fa-solid fa-check"></i></span>
+                </div>
+                <p class="v-option-desc">
+                  Prompts will always be refined to improve outputs.
+                </p>
+              </button>
+
+              <button type="button" data-value="Off">
+                <div class="v-option-main">
+                  <span class="v-option-title">Off</span>
+                  <span class="v-option-check"><i class="fa-solid fa-check"></i></span>
+                </div>
+                <p class="v-option-desc">
+                  Prompts will not be modified.
+                </p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Style -->
+          <div class="vcard" data-dropdown="style">
+            <div class="vcard-body">
+              <div class="vcard-title-row">
+                <span class="vcard-icon-box"><i class="fa-solid fa-flask"></i></span>
+                <div>
+                  <p class="vcard-mini">Style</p>
+                  <p class="vcard-value">Cinematic</p>
+                </div>
+              </div>
+              <button class="vcard-caret" type="button"><i class="fa-solid fa-chevron-down"></i></button>
+            </div>
+
+            <!-- ABA / MENU -->
+            <div class="vcard-dropdown vcard-dropdown--style">
+              <button type="button" data-value="Cinematic" class="active">
+                <div class="v-option-main">
+                  <span class="v-option-title">Cinematic</span>
+                  <span class="v-option-check"><i class="fa-solid fa-check"></i></span>
+                </div>
+              </button>
+
+              <button type="button" data-value="Creative">
+                <div class="v-option-main">
+                  <span class="v-option-title">Creative</span>
+                  <span class="v-option-check"><i class="fa-solid fa-check"></i></span>
+                </div>
+              </button>
+
+              <button type="button" data-value="Dynamic">
+                <div class="v-option-main">
+                  <span class="v-option-title">Dynamic</span>
+                  <span class="v-option-check"><i class="fa-solid fa-check"></i></span>
+                </div>
+              </button>
+
+              <button type="button" data-value="Fashion">
+                <div class="v-option-main">
+                  <span class="v-option-title">Fashion</span>
+                  <span class="v-option-check"><i class="fa-solid fa-check"></i></span>
+                </div>
+              </button>
+
+              <button type="button" data-value="None">
+                <div class="v-option-main">
+                  <span class="v-option-title">None</span>
+                  <span class="v-option-check"><i class="fa-solid fa-check"></i></span>
+                </div>
+              </button>
+
+              <button type="button" data-value="Portrait">
+                <div class="v-option-main">
+                  <span class="v-option-title">Portrait</span>
+                  <span class="v-option-check"><i class="fa-solid fa-check"></i></span>
+                </div>
+              </button>
+
+              <button type="button" data-value="Stock Photo">
+                <div class="v-option-main">
+                  <span class="v-option-title">Stock Photo</span>
+                  <span class="v-option-check"><i class="fa-solid fa-check"></i></span>
+                </div>
+              </button>
+
+              <button type="button" data-value="Vibrant">
+                <div class="v-option-main">
+                  <span class="v-option-title">Vibrant</span>
+                  <span class="v-option-check"><i class="fa-solid fa-check"></i></span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Generation Mode -->
+          <div class="vblock">
+            <p class="vblock-title">Generation Mode</p>
+            <div class="vblock-row" data-toggle-group="mode" data-state-key="generationMode">
+              <button class="vblock-pill active" type="button" data-value="Fast">Fast</button>
+              <button class="vblock-pill" type="button" data-value="Ultra">
+                Ultra <span class="vdiamond">◆</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Image Dimensions -->
+          <div class="vblock">
+            <p class="vblock-title">
+              Image Dimensions
+              <i class="fa-solid fa-circle-question text-[10px] opacity-40 ml-1"></i>
+            </p>
+
+            <div class="vdim-row" data-toggle-group="dimension" data-state-key="dimension">
+              <button class="vdim-btn active" type="button" data-value="2:3">
+                <span class="vdim-icon"><span class="vdim-rect vdim-23"></span></span>
+                <span class="vdim-text">2:3</span>
+              </button>
+              <button class="vdim-btn" type="button" data-value="1:1">
+                <span class="vdim-icon"><span class="vdim-rect vdim-11"></span></span>
+                <span class="vdim-text">1:1</span>
+              </button>
+              <button class="vdim-btn" type="button" data-value="16:9">
+                <span class="vdim-icon"><span class="vdim-rect vdim-169"></span></span>
+                <span class="vdim-text">16:9</span>
+              </button>
+              <button class="vdim-btn" type="button" data-value="Custom" id="vdim-custom-btn">
+                <span class="vdim-icon vdim-custom-icon">
+                  <span class="vdim-rect vdim-custom-front"></span>
+                  <span class="vdim-rect vdim-custom-back"></span>
+                </span>
+                <span class="vdim-text">Custom</span>
+              </button>
+            </div>
+
+            <!-- tamanhos -->
+            <div class="vsize-row" data-toggle-group="size" data-state-key="size">
+              <button class="vsize-btn" type="button" data-value="Small">
+                Small
+                <span>1024×1024</span>
+              </button>
+              <button class="vsize-btn active" type="button" data-value="Medium">
+                Medium
+                <span>1200×1200</span>
+              </button>
+              <button class="vsize-btn" type="button" data-value="Large">
+                Large <span class="vdiamond inline-block ml-1">◆</span>
+                <span>1440×1440</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Number of images -->
+          <div class="vblock">
+            <p class="vblock-title">Number of images</p>
+            <div class="vnumber-row" data-toggle-group="images" data-state-key="numImages">
+              <button class="vnumber-btn" type="button" data-value="1">1</button>
+              <button class="vnumber-btn" type="button" data-value="2">2</button>
+              <button class="vnumber-btn" type="button" data-value="3">3</button>
+              <button class="vnumber-btn active" type="button" data-value="4">4</button>
+              <button class="vnumber-btn vnumber-btn--chevron" type="button" data-value="more">
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Private Mode -->
+          <div class="vblock vblock-between">
+            <p class="vblock-title">Private Mode</p>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer" id="private-mode-toggle" checked />
+              <div class="w-10 h-5 bg-white/10 rounded-full peer peer-checked:bg-purple-500/80 transition">
+                <div class="absolute top-[3px] left-[3px] h-4 w-4 bg-white rounded-full transition peer-checked:translate-x-5"></div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Add to Collection -->
+          <button class="vdropdown" type="button" id="collection-dropdown">
+            <span>Add to Collection</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+
+          <!-- Advanced settings -->
+          <button class="vdropdown" type="button" id="advanced-dropdown">
+            <span>Advanced Settings</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+
+          <!-- Reset -->
+          <div class="vreset-wrap">
+            <button class="vreset-btn" type="button" id="reset-settings">
+              <i class="fa-solid fa-rotate-left"></i>
+              Reset to Defaults
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========== PAINEL DE MODELOS (Model) ========== -->
+      <div id="model-panel" class="model-panel" aria-hidden="true">
+        <div class="model-panel-inner">
+          <header class="model-panel-header">
+            <div>
+              <h2 class="model-panel-title">Models</h2>
+              <p class="model-panel-subtitle">Choose the best model for your generation.</p>
+            </div>
+            <button id="model-panel-close" class="model-panel-close" type="button" aria-label="Fechar seleção de modelos">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </header>
+
+          <div class="model-panel-tabs">
+            <button type="button" class="model-tab-btn active" data-model-tab="image">Image</button>
+            <button type="button" class="model-tab-btn" data-model-tab="video">Video</button>
+            <button type="button" class="model-tab-btn" data-model-tab="legacy">Legacy</button>
+          </div>
+
+          <div class="model-panel-scroller">
+            <!-- TAB: IMAGE -->
+            <div class="model-panel-tab is-active" data-tab="image">
+              <div class="model-section">
+                <p class="model-section-label">★ Featured</p>
+
+                <button type="button"
+                        class="model-card model-card--active"
+                        data-model-type="image"
+                        data-model-name="Lucid Origin">
+                  <div class="model-thumb model-thumb--lucid-origin"></div>
+                  <div class="model-card-main">
+                    <div class="model-card-row">
+                      <span class="model-card-name">Lucid Origin</span>
+                      <span class="model-pill model-pill--new">New</span>
+                    </div>
+                    <p class="model-card-desc">
+                      Excellent prompt adherence and text rendering for HD output.
+                    </p>
+                    <div class="model-chip-row">
+                      <span class="model-chip">Style Ref</span>
+                      <span class="model-chip">Content Ref</span>
+                    </div>
+                  </div>
+                </button>
+
+                <button type="button"
+                        class="model-card"
+                        data-model-type="image"
+                        data-model-name="Seadream 4.0">
+                  <div class="model-thumb model-thumb--seadream"></div>
+                  <div class="model-card-main">
+                    <div class="model-card-row">
+                      <span class="model-card-name">Seadream 4.0</span>
+                      <span class="model-pill model-pill--new">New</span>
+                    </div>
+                    <p class="model-card-desc">
+                      Ultra-high quality for consistent image generations and editing.
+                    </p>
+                    <div class="model-chip-row">
+                      <span class="model-chip">Image Ref</span>
+                    </div>
+                  </div>
+                </button>
+
+                <button type="button"
+                        class="model-card"
+                        data-model-type="image"
+                        data-model-name="Nano Banana">
+                  <div class="model-thumb model-thumb--nano-banana"></div>
+                  <div class="model-card-main">
+                    <div class="model-card-row">
+                      <span class="model-card-name">Nano Banana</span>
+                      <span class="model-pill model-pill--new">New</span>
+                    </div>
+                    <p class="model-card-desc">
+                      Smart, context-aware edits and consistent, high-quality visuals.
+                    </p>
+                    <div class="model-chip-row">
+                      <span class="model-chip">Image Ref</span>
+                    </div>
+                  </div>
+                </button>
+
+                <button type="button"
+                        class="model-card"
+                        data-model-type="image"
+                        data-model-name="Lucid Realism">
+                  <div class="model-thumb model-thumb--lucid-realism"></div>
+                  <div class="model-card-main">
+                    <div class="model-card-row">
+                      <span class="model-card-name">Lucid Realism</span>
+                    </div>
+                    <p class="model-card-desc">
+                      Best for pairing with video generation, creating cinematic shots.
+                    </p>
+                    <div class="model-chip-row">
+                      <span class="model-chip">Style Ref</span>
+                    </div>
+                  </div>
+                </button>
+              </div>
+
+              <div class="model-section">
+                <p class="model-section-label">Other Models</p>
+
+                <button type="button"
+                        class="model-card"
+                        data-model-type="image"
+                        data-model-name="Ideogram 3.0">
+                  <div class="model-thumb model-thumb--ideogram"></div>
+                  <div class="model-card-main">
+                    <div class="model-card-row">
+                      <span class="model-card-name">Ideogram 3.0</span>
+                      <span class="model-pill model-pill--new">New</span>
+                    </div>
+                    <p class="model-card-desc">
+                      Accurate text rendering and polished, consistent image generation.
+                    </p>
+                    <div class="model-chip-row">
+                      <span class="model-chip">Image Ref</span>
+                    </div>
+                  </div>
+                </button>
+
+                <button type="button"
+                        class="model-card"
+                        data-model-type="image"
+                        data-model-name="GPT-image-1">
+                  <div class="model-thumb model-thumb--gpt-image"></div>
+                  <div class="model-card-main">
+                    <div class="model-card-row">
+                      <span class="model-card-name">GPT-image-1</span>
+                    </div>
+                    <p class="model-card-desc">
+                      State-of-the-art image generation model by OpenAI.
+                    </p>
+                    <div class="model-chip-row">
+                      <span class="model-chip">Image Ref</span>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- TAB: VIDEO -->
+            <div class="model-panel-tab" data-tab="video">
+              <div class="model-section">
+                <p class="model-section-label">★ Featured</p>
+
+                <button type="button"
+                        class="model-card"
+                        data-model-type="video"
+                        data-model-name="Hailuo 2.3">
+                  <div class="model-thumb model-thumb--hailuo"></div>
+                  <div class="model-card-main">
+                    <div class="model-card-row">
+                      <span class="model-card-name">Hailuo 2.3</span>
+                    </div>
+                    <p class="model-card-desc">
+                      Affordable, high-quality video with advanced style execution.
+                    </p>
+                    <div class="model-chip-row">
+                      <span class="model-chip">Start Frame</span>
+                    </div>
+                  </div>
+                </button>
+
+                <button type="button"
+                        class="model-card"
+                        data-model-type="video"
+                        data-model-name="Hailuo 2.3 Fast">
+                  <div class="model-thumb model-thumb--hailuo-fast"></div>
+                  <div class="model-card-main">
+                    <div class="model-card-row">
+                      <span class="model-card-name">Hailuo 2.3 Fast</span>
+                    </div>
+                    <p class="model-card-desc">
+                      Fast, flexible motion and improved prompt adherence.
+                    </p>
+                    <div class="model-chip-row">
+                      <span class="model-chip">Start Frame</span>
+                    </div>
+                  </div>
+                </button>
+
+                <button type="button"
+                        class="model-card"
+                        data-model-type="video"
+                        data-model-name="Sora 2 Pro">
+                  <div class="model-thumb model-thumb--sora-pro"></div>
+                  <div class="model-card-main">
+                    <div class="model-card-row">
+                      <span class="model-card-name">Sora 2 Pro</span>
+                    </div>
+                    <p class="model-card-desc">
+                      For smooth, cinematic sequences with refined detail and motion.
+                    </p>
+                    <div class="model-chip-row">
+                      <span class="model-chip">Start Frame</span>
+                    </div>
+                  </div>
+                </button>
+
+                <button type="button"
+                        class="model-card"
+                        data-model-type="video"
+                        data-model-name="Sora 2">
+                  <div class="model-thumb model-thumb--sora"></div>
+                  <div class="model-card-main">
+                    <div class="model-card-row">
+                      <span class="model-card-name">Sora 2</span>
+                    </div>
+                    <p class="model-card-desc">
+                      Everyday video and steady multi-shot continuity with audio.
+                    </p>
+                    <div class="model-chip-row">
+                      <span class="model-chip">Start Frame</span>
+                    </div>
+                  </div>
+                </button>
+
+                <button type="button"
+                        class="model-card"
+                        data-model-type="video"
+                        data-model-name="Veo 3.1">
+                  <div class="model-thumb model-thumb--veo"></div>
+                  <div class="model-card-main">
+                    <div class="model-card-row">
+                      <span class="model-card-name">Veo 3.1</span>
+                    </div>
+                    <p class="model-card-desc">
+                      Sharper start and end frames. Smoother cinematic storytelling.
+                    </p>
+                    <div class="model-chip-row">
+                      <span class="model-chip">Start Frame</span>
+                      <span class="model-chip">End Frame</span>
+                    </div>
+                  </div>
+                </button>
+
+                <button type="button"
+                        class="model-card"
+                        data-model-type="video"
+                        data-model-name="Veo 3.1 Fast">
+                  <div class="model-thumb model-thumb--veo-fast"></div>
+                  <div class="model-card-main">
+                    <div class="model-card-row">
+                      <span class="model-card-name">Veo 3.1 Fast</span>
+                    </div>
+                    <p class="model-card-desc">
+                      Designed for fast-turnaround video concepts and visuals.
+                    </p>
+                    <div class="model-chip-row">
+                      <span class="model-chip">Start Frame</span>
+                      <span class="model-chip">End Frame</span>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- TAB: LEGACY -->
+            <div class="model-panel-tab" data-tab="legacy">
+              <div class="model-section">
+                <p class="model-section-label">Legacy Models</p>
+
+                <div class="model-legacy-grid">
+                  <button type="button"
+                          class="legacy-card"
+                          data-model-type="legacy"
+                          data-model-name="Anime">
+                    <div class="legacy-thumb legacy-thumb--anime"></div>
+                    <span class="legacy-name">Anime</span>
+                  </button>
+
+                  <button type="button"
+                          class="legacy-card"
+                          data-model-type="legacy"
+                          data-model-name="Cinematic Kino">
+                    <div class="legacy-thumb legacy-thumb--kino"></div>
+                    <span class="legacy-name">Cinematic Kino</span>
+                  </button>
+
+                  <button type="button"
+                          class="legacy-card"
+                          data-model-type="legacy"
+                          data-model-name="Concept Art">
+                    <div class="legacy-thumb legacy-thumb--concept"></div>
+                    <span class="legacy-name">Concept Art</span>
+                  </button>
+
+                  <button type="button"
+                          class="legacy-card"
+                          data-model-type="legacy"
+                          data-model-name="Graphic Design">
+                    <div class="legacy-thumb legacy-thumb--graphic"></div>
+                    <span class="legacy-name">Graphic Design</span>
+                  </button>
+
+                  <button type="button"
+                          class="legacy-card"
+                          data-model-type="legacy"
+                          data-model-name="Illustrative Albedo">
+                    <div class="legacy-thumb legacy-thumb--albedo"></div>
+                    <span class="legacy-name">Illustrative Albedo</span>
+                  </button>
+
+                  <button type="button"
+                          class="legacy-card"
+                          data-model-type="legacy"
+                          data-model-name="Leonardo Lightning">
+                    <div class="legacy-thumb legacy-thumb--lightning"></div>
+                    <span class="legacy-name">Leonardo Lightning</span>
+                  </button>
+
+                  <button type="button"
+                          class="legacy-card"
+                          data-model-type="legacy"
+                          data-model-name="Lifelike Vision">
+                    <div class="legacy-thumb legacy-thumb--lifelike"></div>
+                    <span class="legacy-name">Lifelike Vision</span>
+                  </button>
+
+                  <button type="button"
+                          class="legacy-card"
+                          data-model-type="legacy"
+                          data-model-name="Portrait Perfect">
+                    <div class="legacy-thumb legacy-thumb--portrait"></div>
+                    <span class="legacy-name">Portrait Perfect</span>
+                  </button>
+
+                  <button type="button"
+                          class="legacy-card"
+                          data-model-type="legacy"
+                          data-model-name="Stock Photography">
+                    <div class="legacy-thumb legacy-thumb--stock"></div>
+                    <span class="legacy-name">Stock Photography</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /model-panel -->
+
+      <!-- ========== PAINEL IMAGE DIMENSIONS (Custom) ========== -->
+      <div id="dimensions-panel" class="dim-panel" aria-hidden="true">
+        <div class="dim-panel-inner">
+          <header class="dim-header">
+            <div class="dim-header-left">
+              <h2 class="dim-header-title">Image Dimensions</h2>
+              <i class="fa-solid fa-circle-info dim-header-info"></i>
+            </div>
+            <button id="dim-panel-close" class="dim-header-close" type="button" aria-label="Fechar Image Dimensions">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </header>
+
+          <div class="dim-scroll">
+            <!-- CARD PRINCIPAL: Aspect Ratio + presets -->
+            <section class="dim-card">
+              <div class="dim-card-title-row">
+                <span class="dim-section-title">Aspect Ratio</span>
+                <i class="fa-solid fa-circle-info dim-info-icon"></i>
+              </div>
+
+              <!-- preview -->
+              <div class="dim-preview-row">
+                <div class="dim-preview-box">
+                  <div class="dim-preview-frame">
+                    <div class="dim-preview-border">
+                      <div class="dim-preview-inner"></div>
+                    </div>
+                    <span id="dim-ratio-label" class="dim-preview-ratio">2.4:1</span>
+                  </div>
+                </div>
+                <div class="dim-preview-text">
+                  <span class="dim-preview-caption">Image Dimensions:</span>
+                  <span id="dim-dimensions-label" class="dim-preview-dims">1584×664 Pixels</span>
+                </div>
+              </div>
+
+              <!-- slider Wide / Tall -->
+              <div class="dim-slider-row">
+                <span class="dim-slider-label">Wide</span>
+                <input id="dim-ratio-slider" type="range" min="0" max="100" value="15" class="dim-slider" />
+                <span class="dim-slider-label">Tall</span>
+              </div>
+
+              <!-- Socials -->
+              <div class="dim-group">
+                <p class="dim-group-title">Socials</p>
+                <div class="dim-pill-grid">
+                  <button type="button" class="dim-pill"
+                          data-ratio="16:9" data-w="1920" data-h="1080">
+                    Facebook (16:9)
+                  </button>
+                  <button type="button" class="dim-pill"
+                          data-ratio="4:5" data-w="1080" data-h="1350">
+                    Instagram (4:5)
+                  </button>
+                  <button type="button" class="dim-pill"
+                          data-ratio="4:3" data-w="1600" data-h="1200">
+                    Twitter / X (4:3)
+                  </button>
+                  <button type="button" class="dim-pill"
+                          data-ratio="9:16" data-w="1080" data-h="1920">
+                    TikTok (9:16)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Devices -->
+              <div class="dim-group">
+                <p class="dim-group-title">Devices</p>
+                <div class="dim-pill-grid">
+                  <button type="button" class="dim-pill"
+                          data-ratio="16:9" data-w="2560" data-h="1440">
+                    Desktop (16:9)
+                  </button>
+                  <button type="button" class="dim-pill"
+                          data-ratio="9:16" data-w="1080" data-h="1920">
+                    Mobile (9:16)
+                  </button>
+                  <button type="button" class="dim-pill"
+                          data-ratio="2:1" data-w="2000" data-h="1000">
+                    TV (2:1)
+                  </button>
+                  <button type="button" class="dim-pill"
+                          data-ratio="1:1" data-w="1200" data-h="1200">
+                    Square (1:1)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Film -->
+              <div class="dim-group dim-group--film">
+                <p class="dim-group-title">Film</p>
+                <div class="dim-pill-row">
+                  <button type="button" class="dim-pill"
+                          data-ratio="1.85:1" data-w="1850" data-h="1000">
+                    Cinema (1.85:1)
+                  </button>
+                  <button type="button" class="dim-pill dim-pill--active"
+                          data-ratio="2.4:1" data-w="1584" data-h="664" id="dim-film-wide">
+                    Wide (2.4:1)
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- CARD CUSTOM RESOLUTION -->
+            <section class="dim-card dim-card--custom">
+              <div class="dim-custom-header">
+                <span class="dim-section-title">Custom Resolution</span>
+                <label class="dim-toggle">
+                  <input type="checkbox" id="dim-custom-toggle" checked />
+                  <span class="dim-toggle-track">
+                    <span class="dim-toggle-thumb"></span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="dim-custom-inputs">
+                <div class="dim-custom-field">
+                  <span class="dim-input-label">W</span>
+                  <div class="dim-input-shell">
+                    <input id="dim-custom-width" type="number" min="1" value="1584" />
+                    <span class="dim-input-suffix">px</span>
+                  </div>
+                </div>
+
+                <button id="dim-lock-toggle" class="dim-link-toggle" type="button" aria-label="Lock ratio">
+                  <i class="fa-solid fa-link"></i>
+                </button>
+
+                <div class="dim-custom-field">
+                  <span class="dim-input-label">H</span>
+                  <div class="dim-input-shell">
+                    <input id="dim-custom-height" type="number" min="1" value="664" />
+                    <span class="dim-input-suffix">px</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div><!-- /dimensions-panel -->
+    </main>
+  </div>
+
+  <script src="imagem.js"></script>
+</body>
+</html>

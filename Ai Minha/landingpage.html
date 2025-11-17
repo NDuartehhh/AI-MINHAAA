@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero — Web3 On-Ramp (Full Screen • PP.jpg)</title>
+
+  <!--
+    🎯 HERO em tela cheia com IMAGEM de fundo (PP.jpg). Removidos os “riscos/linhas” circulares decorativos.
+    🎨 Paleta:
+      Azul noite #070B12 · Azul profundo #0B1730 · Neon #66C7FF · Vívido #2AA8FF
+      Lilás #A78BFA · Texto #EAF6FF · Suporte #A8C1D9
+    🔤 Fontes: system-ui/Inter
+    📐 Medidas:
+      H1 clamp(34px, 5.8vw, 60px) / 800 / lh 1.15
+      Subtexto clamp(13px, 1.6vw, 16px)
+      CTA 46px (pill)
+      Header links 14px
+      Gutters 16–24–32px
+  -->
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#070B12',
+            deepBlue: '#0B1730',
+            azure: '#66C7FF',
+            azureDeep: '#2AA8FF',
+            lilac: '#A78BFA',
+            mist: '#EAF6FF',
+            slateFx: '#A8C1D9'
+          },
+          boxShadow: { ctaGlow: '0 10px 30px rgba(102,199,255,.45)' },
+          dropShadow: { title: ['0 4px 16px rgba(42,168,255,.25)'] }
+        }
+      }
+    }
+  </script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous"/>
+
+  <style>
+    :root{
+      --bg:#070B12; --bg2:#0B1730; --az:#66C7FF; --az2:#2AA8FF; --text:#EAF6FF; --muted:#A8C1D9;
+    }
+
+    /* ===== Fundo em tela cheia (IMAGEM) + overlays ===== */
+    .hero-wrap{ position:relative; min-height:100svh; overflow:hidden; }
+    .hero-media{
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+      background:
+        radial-gradient(1200px 800px at 50% 0%, rgba(42,168,255,.25), transparent 55%),
+        linear-gradient(180deg, var(--bg2) 0%, var(--bg) 55%, #02060f 100%);
+      filter:saturate(105%);
+    }
+    .overlay-top{ position:absolute; inset:0; pointer-events:none;
+      background:
+        radial-gradient(1600px 800px at 50% -10%, rgba(102,199,255,.16), transparent 55%),
+        radial-gradient(1200px 900px at 40% 110%, rgba(102,199,255,.12), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.35) 35%, rgba(0,0,0,.25) 70%, rgba(0,0,0,.55) 100%);
+    }
+    .star-field::before{
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background-image:
+        radial-gradient(1.6px 1.6px at 22% 18%, rgba(255,255,255,.25) 50%, transparent 51%),
+        radial-gradient(1.2px 1.2px at 78% 28%, rgba(255,255,255,.18) 50%, transparent 51%),
+        radial-gradient(1.1px 1.1px at 40% 70%, rgba(255,255,255,.15) 50%, transparent 51%);
+      background-repeat:no-repeat; opacity:.6; filter: blur(.2px);
+    }
+
+    /* ===== Tipografia ===== */
+    .title-xl{ font-size: clamp(34px, 5.8vw, 60px); line-height:1.15; letter-spacing:-0.02em; font-weight:800; }
+    .subtitle{ font-size: clamp(13px, 1.6vw, 16px); color: rgba(234,246,255,.75); }
+
+    /* ===== CTAs ===== */
+    .cta-dark{
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      color: var(--text);
+      height:46px; padding:0 18px; border-radius:9999px;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+    }
+    .cta-dark:hover{ background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); }
+    .cta-white{
+      background:#fff; color:#0a0f18; box-shadow:0 10px 30px rgba(102,199,255,.35);
+      height:46px; padding:0 18px; border-radius:9999px;
+      transition: transform .08s ease, box-shadow .2s ease;
+    }
+    .cta-white:hover{ box-shadow:0 10px 38px rgba(102,199,255,.6); }
+
+    .focus-ring:focus-visible{ outline:2px solid var(--az); outline-offset:2px; }
+    .btn-press:active{ transform: translateY(1px); }
+
+    /* ===== Helpers ===== */
+    .fade-up{} .card{} .parallax-img{} .hero-mockup{}
+  </style>
+</head>
+<body class="bg-ink text-mist antialiased">
+  <!-- ================= HERO FULL SCREEN ================= -->
+  <section id="hero" class="hero-wrap star-field">
+    <!-- IMAGEM de fundo (PP.jpg) -->
+    <img class="hero-media" src="PP.jpeg" alt="" />
+
+    <div class="overlay-top" aria-hidden="true"></div>
+
+    <!-- HEADER -->
+    <header class="relative z-10 px-4 md:px-10 pt-4 md:pt-6">
+      <div class="max-w-[1280px] mx-auto flex items-center justify-between">
+        <a href="" class="flex items-center gap-2 focus-ring" aria-label="Página inicial">
+          <span class="grid place-items-center w-9 h-9 rounded-lg bg-white/10 border border-white/20">
+            <i class="fa-solid fa-bolt text-azure"></i>
+          </span>
+          <span class="hidden sm:inline text-mist/90 font-semibold">Fluidity</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-[14px] text-mist/80" aria-label="Primária">
+          <a href="" class="hover:text-mist focus-ring">Services</a>
+          <a href="" class="hover:text-mist focus-ring">Blockchains</a>
+          <a href="" class="hover:text-mist focus-ring">Clients</a>
+        </nav>
+        <a href="" class="cta-white focus-ring btn-press inline-flex items-center gap-2 text-[14px]" role="button" aria-label="Connect (header)">
+          <i class="fa-solid fa-link"></i> Connect
+        </a>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO CENTRAL -->
+    <div class="relative z-10 px-4 md:px-10">
+      <div class="max-w-[1100px] mx-auto text-center mt-16 md:mt-24">
+        <div class="fade-up inline-flex items-center gap-3 text-xs text-mist/75 bg-white/10 border border-white/20 rounded-full px-3 py-1">
+          <img src="" alt="" class="w-5 h-5 rounded-full bg-white/20 border border-white/30"/>
+          <img src="" alt="" class="w-5 h-5 rounded-full bg-white/20 border border-white/30"/>
+          <img src="" alt="" class="w-5 h-5 rounded-full bg-white/20 border border-white/30"/>
+          <span>1420+ monthly users</span>
+        </div>
+
+        <h1 class="title-xl mt-5 md:mt-6 drop-shadow-title hero-mockup">
+          <span class="block">Supercharge Your <span class="text-azure">Web 3</span></span>
+          <span class="block">Venture with the Best On Ramp</span>
+        </h1>
+
+        <p class="subtitle mt-4 md:mt-5 max-w-[760px] mx-auto">
+          Onboarding the right way, with most user friendly On-Ramp the market has to offer.
+          Frictionless liquidity at your fingertips.
+        </p>
+
+        <div class="fade-up mt-6 md:mt-8 flex items-center justify-center gap-3">
+          <a href="" class="cta-dark focus-ring btn-press inline-flex items-center gap-2" role="button" aria-label="Our Services">
+            <i class="fa-solid fa-grid-2"></i> Our Services
+          </a>
+          <a href="" class="cta-white focus-ring btn-press inline-flex items-center gap-2" role="button" aria-label="Connect">
+            <i class="fa-solid fa-plug"></i> Connect
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Linhas/arcos decorativos foram removidos conforme solicitado -->
+  </section>
+
+  <!-- ===== LIBS ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+
+  <script>
+    // Smooth scroll
+    const lenis = new Lenis({ smoothWheel: true, syncTouch: true });
+    function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Fade-up padrão
+    gsap.utils.toArray(".fade-up").forEach(el=>{
+      gsap.from(el,{
+        scrollTrigger:{ trigger: el, start:"top 85%" },
+        y:40, opacity:0, duration:1, ease:"power2.out"
+      });
+    });
+
+    // Título scale+fade
+    gsap.from(".hero-mockup",{
+      scrollTrigger:{ trigger: ".hero-mockup", start:"top 90%" },
+      scale:.96, opacity:0, duration:1.1, ease:"power2.out"
+    });
+
+    // Respeito a redução de movimento
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      ScrollTrigger.getAll().forEach(t => t.disable());
+      lenis.stop();
+    }
+  </script>
+</body>
+</html>

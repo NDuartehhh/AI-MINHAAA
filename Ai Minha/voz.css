@@ -1,0 +1,76 @@
+/* ===== Base ===== */
+*{box-sizing:border-box}
+html,body{height:100%}
+.thin-scroll{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.thin-scroll::-webkit-scrollbar{width:8px}
+.thin-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:8px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff}
+.icon-btn:hover{background:rgba(255,255,255,.12)}
+
+/* ===== Ondas “Conectando” ===== */
+.waves{position:relative;width:92px;height:28px;display:flex;align-items:flex-end;justify-content:space-between}
+.waves span{display:block;width:8px;background:rgba(255,255,255,.8);border-radius:6px;animation:wave 1.1s ease-in-out infinite}
+.waves span:nth-child(1){height:10px;animation-delay:.0s}
+.waves span:nth-child(2){height:16px;animation-delay:.1s}
+.waves span:nth-child(3){height:22px;animation-delay:.2s}
+.waves span:nth-child(4){height:16px;animation-delay:.3s}
+.waves span:nth-child(5){height:10px;animation-delay:.4s}
+@keyframes wave{0%,100%{transform:scaleY(.6);opacity:.6}50%{transform:scaleY(1.3);opacity:1}}
+
+/* ===== Barra de voz (pill arredondada) ===== */
+.voice-bar-wrap{position:fixed;left:256px;right:0;bottom:18px;display:flex;justify-content:center;padding:0 16px}
+@media(max-width:768px){.voice-bar-wrap{left:0}}
+
+.voice-bar{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;
+  align-items:center;gap:12px;background:#1a1e2a;
+  border:1px solid rgba(255,255,255,.10);height:58px;border-radius:9999px;
+  padding:0 14px;width:min(980px, calc(100% - 24px));
+  box-shadow:0 18px 40px rgba(0,0,0,.35)
+}
+.pill{border-radius:9999px}
+
+/* elementos “flat” (sem contorno e sem fundo) */
+.flat{background:transparent!important;border:none!important;box-shadow:none!important}
+.flat:focus{outline:none}
+
+/* clip à esquerda */
+.clip{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:9999px;color:#e9e9ee;opacity:.9}
+.clip:hover{opacity:1}
+
+/* input */
+.voice-input{
+  width:100%;height:42px;border:none;outline:none;background:transparent;color:#fff;
+  font-size:15px;padding:0 6px
+}
+
+/* botão de modo “flat” */
+.mode-wrap{position:relative;display:flex;align-items:center}
+.mode-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;height:42px;padding:0 6px;border-radius:9999px;cursor:pointer}
+.mode-btn:hover{opacity:.95}
+
+/* dropdown */
+.mode-menu{
+  position:absolute;right:0;bottom:52px;min-width:200px;background:rgba(10,13,22,.95);
+  border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px;box-shadow:0 16px 40px rgba(0,0,0,.5);z-index:20
+}
+.mode-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;color:#fff;background:transparent;border:none;text-align:left;cursor:pointer}
+.mode-menu button:hover{background:rgba(255,255,255,.08)}
+.hidden{display:none}
+
+/* botão redondo com equalizer (eventos sonoros) */
+.mic-round{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:46px;height:46px;border-radius:9999px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.07); color:#fff
+}
+.mic-round:hover{background:rgba(255,255,255,.12)}
+.mic-round.active{border-color:#6366f1;background:rgba(99,102,241,.18)}
+
+/* equalizer */
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:16px}
+.eq i{display:block;width:3px;background:#e9e9ee;border-radius:2px;height:6px;opacity:.85}
+.mic-round.active .eq i{animation:bars .9s ease-in-out infinite}
+.mic-round.active .eq i:nth-child(2){animation-delay:.12s}
+.mic-round.active .eq i:nth-child(3){animation-delay:.24s}
+@keyframes bars{0%,100%{height:6px;opacity:.7}50%{height:16px;opacity:1}}

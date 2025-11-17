@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Novo projeto</title>
+
+  <!-- base do seu tema -->
+  <link rel="stylesheet" href="style.css">
+  <!-- estilos desta tela -->
+  <link rel="stylesheet" href="novo-projeto.css">
+</head>
+<body class="np-body">
+  <div class="np-app">
+
+    <!-- ===== SIDEBAR FIXA (ESQUERDA) ===== -->
+    <aside class="np-sidebar">
+      <!-- Topo -->
+      <div class="np-rb-top">
+        <!-- Botão MENU -->
+        <button class="icon-btn" aria-label="Abrir menu" id="sbMenuBtn" aria-haspopup="menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <!-- Dropdown MENU -->
+        <div class="sb-popover" id="sbMenu" role="menu" aria-label="Menu" hidden>
+          <button class="sb-pop-item" role="menuitem" data-action="novo">➕ Novo projeto</button>
+          <button class="sb-pop-item" role="menuitem" data-action="ver">🗂️ Ver todos</button>
+          <hr class="sb-pop-sep">
+          <button class="sb-pop-item" role="menuitem" data-action="config">⚙️ Configurações</button>
+        </div>
+
+        <!-- Botão PREFERÊNCIAS -->
+        <button class="icon-btn" aria-label="Preferências" id="sbPrefsBtn" aria-haspopup="menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M19.4 15a1.6 1.6 0 0 0 .32 1.76l.08.1a1.9 1.9 0 0 1-2.69 2.69l-.1-.08A1.6 1.6 0 0 0 15 19.4l-.1.04a1.6 1.6 0 0 0-1 1.46V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-1-1.46l-.1-.04a1.6 1.6 0 0 0-1.76-.32l-.1.08A1.9 1.9 0 1 1 19.11 6l-.08.1A1.6 1.6 0 0 0 19.4 9l.04.1c.2.43.62.74 1.1.8H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.46 1l-.04.1Z" stroke="currentColor" stroke-width="1.2" opacity=".38"/>
+          </svg>
+        </button>
+
+        <!-- Dropdown PREFERÊNCIAS -->
+        <div class="sb-popover" id="sbPrefs" role="menu" aria-label="Preferências" hidden>
+          <label class="sb-pop-check"><input type="checkbox" id="prefDark" checked> Tema escuro</label>
+          <label class="sb-pop-check"><input type="checkbox" id="prefReduce"> Reduzir animações</label>
+        </div>
+      </div>
+
+      <!-- Busca -->
+      <div class="np-rb-search">
+        <label for="sidebar-search" class="sr-only">Buscar</label>
+        <div class="surface bd np-rb-searchbox">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input id="sidebar-search" class="np-rb-searchinput" placeholder="Buscar Ctrl+K" />
+        </div>
+      </div>
+
+      <!-- Lista/Navegação -->
+      <nav class="np-rb-nav thin-scroll">
+        <ul class="np-rb-list">
+          <li><a href="" class="np-rb-link np-rb-link--active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Bate-papo</a></li>
+          <li><a href="" class="np-rb-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 1 0-6 0v4a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="1.6"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Voz</a></li>
+          <li><a href="galeria.html" class="np-rb-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" opacity=".55"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" opacity=".55"/></svg>
+            Galeria <span class="np-rb-dot"></span></a></li>
+        </ul>
+
+        <div class="np-rb-section">Módulos</div>
+        <ul class="np-rb-list">
+          <li><a href="imagem.html" class="np-rb-link">Imagem</a></li>
+          <li><a href="video.html" class="np-rb-link">Vídeo</a></li>
+          <li><a href="audio-fala.html" class="np-rb-link">Áudio &amp; Fala</a></li>
+          <li><a href="marketing.html" class="np-rb-link">Marketing</a></li>
+        </ul>
+
+        <div class="np-rb-section">Projetos</div>
+        <ul class="np-rb-list">
+          <li><a href="" class="np-rb-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Novo projeto</a></li>
+          <li><a href="" class="np-rb-link">Ver todos</a></li>
+        </ul>
+
+        <div class="np-rb-section">Histórico</div>
+        <ul class="np-rb-list">
+          <li class="np-rb-subtitle">October</li>
+          <li><a href="" class="np-rb-link">Últimas notícias: política, sa...</a></li>
+          <li><a href="" class="np-rb-link">Design de Páginas Marketin...</a></li>
+          <li><a href="" class="np-rb-link">React Native Web IMC Calcu...</a></li>
+          <li class="np-rb-subtitle">September</li>
+          <li><a href="" class="np-rb-link">Documentação Corporativa...</a></li>
+          <li><a href="" class="np-rb-link">Grok: tarefas, projetos e su...</a></li>
+          <li><a href="" class="np-rb-link">React Native App Interface F...</a></li>
+          <li><a href="" class="np-rb-link">Análise Humana com Excel...</a></li>
+          <li><a href="" class="np-rb-link">Dominando Lógica JavaScript...</a></li>
+          <li><a href="" class="np-rb-link">Edição de imagem: análise e...</a></li>
+          <li><a href="" class="np-rb-link">Estruturando HTML para La...</a></li>
+          <li><a href="" class="np-rb-link">Ver todos</a></li>
+        </ul>
+
+        <div class="np-rb-footer">Privado</div>
+      </nav>
+    </aside>
+
+    <!-- ===== ÁREA PRINCIPAL ===== -->
+    <main class="np-main-area" role="main" aria-label="Novo projeto">
+      <!-- Coluna “Novo projeto” -->
+      <section class="np-left-panel" aria-label="Navegação de projeto">
+        <header class="np-left-header">
+          <h1 class="np-title">Novo projeto</h1>
+        </header>
+
+        <nav class="np-tabs" aria-label="Seções">
+          <button class="np-tab is-active" data-tab="arquivos" aria-selected="true">Arquivos</button>
+          <button class="np-tab" data-tab="conversas" aria-selected="false">Conversas</button>
+        </nav>
+
+        <div class="np-panel-content">
+          <!-- ARQUIVOS -->
+          <div data-section="arquivos">
+            <div class="np-card np-card-instrucoes">
+              <div class="np-card-icon" aria-hidden="true">⚙️</div>
+              <div class="np-card-body">
+                <div class="np-card-title">Instruções</div>
+                <div class="np-card-desc">Configurar instruções para o Grok neste projeto…</div>
+              </div>
+              <button class="np-card-kebab" aria-label="Mais opções" title="Mais opções">⋮</button>
+            </div>
+
+            <button class="np-attach-pill" type="button">
+              <span class="np-attach-icon" aria-hidden="true">📎</span>
+              Anexar
+            </button>
+
+            <div class="np-empty">
+              <div class="np-empty-icon" aria-hidden="true">🗂️</div>
+              <div class="np-empty-title">Nenhum arquivo ainda</div>
+              <div class="np-empty-desc">
+                Comece anexando arquivos ao seu projeto. Serão usados em todos os bate-papos neste projeto.
+              </div>
+            </div>
+          </div>
+
+          <!-- CONVERSAS -->
+          <div data-section="conversas" hidden>
+            <ul class="np-list">
+              <li class="np-list-item">
+                <div class="np-list-title">React Native App Interfac…</div>
+                <div class="np-list-meta">12 de set.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Canvas -->
+      <section class="np-canvas" aria-label="Área de trabalho">
+        <div class="np-canvas-inner" aria-hidden="true"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== COMPOSER fixo (65% da largura útil, centralizado) ===== -->
+  <form class="np-composer-bar" action="novo-projeto.php" method="POST" enctype="multipart/form-data" id="npComposer">
+    <label class="np-cp-btn np-cp-clip" title="Anexar">
+      <input type="file" name="file" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M16.5 6.5v9a4.5 4.5 0 1 1-9 0v-10A3.5 3.5 0 0 1 11 2a3.5 3.5 0 0 1 3.5 3.5v9a2 2 0 1 1-4 0V7h2v7.5a.5.5 0 1 0 1 0v-8A2.5 2.5 0 0 0 11 4 2.5 2.5 0 0 0 8.5 6.5v10a3.5 3.5 0 1 0 7 0v-10h1z"/>
+      </svg>
+    </label>
+
+    <input class="np-cp-input" type="text" name="prompt" id="npInput"
+           placeholder="Perguntar ao Grok" autocomplete="off" required>
+
+    <div class="np-cp-mode">
+      <button class="np-cp-mode-btn" type="button" id="npModeBtn" aria-haspopup="listbox" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M14 3l-3 3 6 6 3-3-6-6zm-4 4L3 14v4h4l7-7-4-4z"/>
+        </svg>
+        <span id="npModeLabel">Automático</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+      </button>
+      <ul class="np-cp-mode-menu" id="npModeMenu" role="listbox" aria-label="Modo de envio" hidden>
+        <li role="option" data-mode="Automático" aria-selected="true">Automático</li>
+        <li role="option" data-mode="Rápido">Rápido</li>
+        <li role="option" data-mode="Criativo">Criativo</li>
+      </ul>
+    </div>
+
+    <button class="np-cp-send" type="submit" title="Enviar" aria-label="Enviar">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z"/>
+      </svg>
+    </button>
+  </form>
+
+  <script src="novo-projeto.js"></script>
+</body>
+</html>

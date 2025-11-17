@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Drawer • Modelos</title>
+  <link rel="stylesheet" href="modelos.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+<body>
+  <!--
+    ESTE ARQUIVO É CARREGADO/INJETADO PELO modelos.js
+    Você também pode servir este HTML diretamente e deixar o JS buscá-lo via fetch.
+  -->
+  <div class="mdl-drawer" data-drawer-root>
+    <!-- scrim (escurece levemente o fundo, não cobre a barra de personalização) -->
+    <div class="mdl-scrim" data-close></div>
+
+    <!-- conteúdo que desliza; fica AO LADO da barra (right: var(--panel-w)) -->
+    <aside class="mdl-panel" role="dialog" aria-modal="true" aria-labelledby="mdl-title">
+      <header class="mdl-head">
+        <div class="mdl-title-wrap">
+          <span class="mdl-title" id="mdl-title">Models</span>
+          <button class="mdl-close" title="Fechar" aria-label="Fechar" data-close>
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <nav class="mdl-tabs" role="tablist" aria-label="Tipos de modelo">
+          <button class="mdl-tab is-active" role="tab" aria-selected="true" data-tab="image">Image</button>
+          <button class="mdl-tab" role="tab" aria-selected="false" data-tab="video">Video</button>
+          <button class="mdl-tab" role="tab" aria-selected="false" data-tab="legacy">Legacy</button>
+        </nav>
+      </header>
+
+      <!-- LISTAS -->
+      <section class="mdl-body">
+        <!-- IMAGE -->
+        <div class="mdl-list is-active" data-list="image">
+          <h4 class="mdl-section">Featured</h4>
+
+          <article class="mdl-card mdl-card--featured">
+            <img class="mdl-thumb" src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=60&w=640" alt="">
+            <div class="mdl-meta">
+              <div class="mdl-row">
+                <h5 class="mdl-name">Lucid Origin <span class="mdl-badge">New</span></h5>
+                <div class="mdl-stats">
+                  <span class="mdl-chip"><i class="fa-regular fa-image"></i></span>
+                </div>
+              </div>
+              <p class="mdl-desc">Excellent prompt adherence and text rendering for HD output.</p>
+              <div class="mdl-actions">
+                <button class="mdl-btn">Style Ref</button>
+                <button class="mdl-btn">Content Ref</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="mdl-card">
+            <img class="mdl-thumb" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=60&w=640" alt="">
+            <div class="mdl-meta">
+              <div class="mdl-row">
+                <h5 class="mdl-name">Seedream 4.0 <span class="mdl-badge">New</span></h5>
+              </div>
+              <p class="mdl-desc">Ultra-high 4K generation with artistic style and multi-output exploration.</p>
+              <div class="mdl-actions">
+                <button class="mdl-btn">Image Ref</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="mdl-card">
+            <img class="mdl-thumb" src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=60&w=640" alt="">
+            <div class="mdl-meta">
+              <div class="mdl-row">
+                <h5 class="mdl-name">Nano Banana <span class="mdl-badge">New</span></h5>
+              </div>
+              <p class="mdl-desc">Smart, context-aware edits with consistent, high-quality visuals.</p>
+              <div class="mdl-actions">
+                <button class="mdl-btn">Image Ref</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="mdl-card">
+            <img class="mdl-thumb" src="https://images.unsplash.com/photo-1543083115-638c32cd1d3b?q=60&w=640" alt="">
+            <div class="mdl-meta">
+              <div class="mdl-row">
+                <h5 class="mdl-name">Lucid Realism</h5>
+              </div>
+              <p class="mdl-desc">Best paired with video generation — cinematic shots.</p>
+              <div class="mdl-actions">
+                <button class="mdl-btn">Style Ref</button>
+                <button class="mdl-btn">Content Ref</button>
+              </div>
+            </div>
+          </article>
+
+          <h4 class="mdl-section">Other Models</h4>
+          <article class="mdl-card">
+            <img class="mdl-thumb" src="https://images.unsplash.com/photo-1517511620798-cec17d428bc0?q=60&w=640" alt="">
+            <div class="mdl-meta">
+              <div class="mdl-row">
+                <h5 class="mdl-name">Ideogram 3.0 <span class="mdl-badge">New</span></h5>
+              </div>
+              <p class="mdl-desc">Refined, consistent image text rendering.</p>
+              <div class="mdl-actions">
+                <button class="mdl-btn">Image Ref</button>
+              </div>
+            </div>
+          </article>
+          <article class="mdl-card">
+            <img class="mdl-thumb" src="https://images.unsplash.com/photo-1517816743773-6e0fd518b4a6?q=60&w=640" alt="">
+            <div class="mdl-meta">
+              <div class="mdl-row">
+                <h5 class="mdl-name">GPT-Image-1</h5>
+              </div>
+              <p class="mdl-desc">State-of-the-art image generation by OpenAI.</p>
+              <div class="mdl-actions">
+                <button class="mdl-btn">Image Ref</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- VIDEO -->
+        <div class="mdl-list" data-list="video">
+          <h4 class="mdl-section">Featured</h4>
+
+          <article class="mdl-rowline">
+            <img class="mdl-mini" src="https://images.unsplash.com/photo-1517816428104-797678c7cfde?q=60&w=320" alt="">
+            <div class="mdl-col">
+              <div class="mdl-row mdl-row--space">
+                <h5 class="mdl-name">Hailuo 2.3 <span class="mdl-badge">New</span></h5>
+                <div class="mdl-pill">Start Frame</div>
+              </div>
+              <p class="mdl-desc">Affordable, high-quality video with advanced style execution.</p>
+            </div>
+          </article>
+
+          <article class="mdl-rowline">
+            <img class="mdl-mini" src="https://images.unsplash.com/photo-1491897554428-130a60dd4757?q=60&w=320" alt="">
+            <div class="mdl-col">
+              <div class="mdl-row mdl-row--space">
+                <h5 class="mdl-name">Sora 2 Pro <span class="mdl-badge">New</span></h5>
+                <div class="mdl-pill">Start Frame</div>
+              </div>
+              <p class="mdl-desc">Smooth, cinematic sequences with refined detail and motion.</p>
+            </div>
+          </article>
+
+          <article class="mdl-rowline">
+            <img class="mdl-mini" src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=60&w=320" alt="">
+            <div class="mdl-col">
+              <div class="mdl-row mdl-row--space">
+                <h5 class="mdl-name">Veo 3.1 <i class="fa-brands fa-google"></i></h5>
+                <div class="mdl-pill">Start Frame</div>
+              </div>
+              <p class="mdl-desc">Sharper start/end frames. Cinematic storytelling.</p>
+            </div>
+          </article>
+
+          <article class="mdl-rowline">
+            <img class="mdl-mini" src="https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?q=60&w=320" alt="">
+            <div class="mdl-col">
+              <div class="mdl-row mdl-row--space">
+                <h5 class="mdl-name">Kling 2.5 Turbo <span class="mdl-badge">New</span></h5>
+                <div class="mdl-pill">Start Frame</div>
+              </div>
+              <p class="mdl-desc">Precisely control narrative and action with start frames.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- LEGACY -->
+        <div class="mdl-list" data-list="legacy">
+          <div class="mdl-grid">
+            <article class="mdl-tile">
+              <img class="mdl-tile-thumb" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=60&w=480" alt="">
+              <h6 class="mdl-tile-title">Anime</h6>
+            </article>
+            <article class="mdl-tile">
+              <img class="mdl-tile-thumb" src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=60&w=480" alt="">
+              <h6 class="mdl-tile-title">Cinematic Kino</h6>
+            </article>
+            <article class="mdl-tile">
+              <img class="mdl-tile-thumb" src="https://images.unsplash.com/photo-1495562569060-2eec283d3391?q=60&w=480" alt="">
+              <h6 class="mdl-tile-title">Concept Art</h6>
+            </article>
+            <article class="mdl-tile">
+              <img class="mdl-tile-thumb" src="https://images.unsplash.com/photo-1471879832106-c7ab9e0cee23?q=60&w=480" alt="">
+              <h6 class="mdl-tile-title">Graphic Design</h6>
+            </article>
+            <article class="mdl-tile">
+              <img class="mdl-tile-thumb" src="https://images.unsplash.com/photo-1536782376847-5c9d14d97cc0?q=60&w=480" alt="">
+              <h6 class="mdl-tile-title">Illustrative Albedo</h6>
+            </article>
+            <article class="mdl-tile">
+              <img class="mdl-tile-thumb" src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=60&w=480" alt="">
+              <h6 class="mdl-tile-title">Stock Photography</h6>
+            </article>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</body>
+</html>

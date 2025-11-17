@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<title>All-in-One AI • Áudio &amp; Fala</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="audio-fala.css" rel="stylesheet"/>
+</head>
+<body class="bg-[#050609] text-white" style="font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial">
+<div class="min-h-screen grid grid-cols-[256px_1fr_340px]">
+<!-- ===== SIDEBAR (igual ao index) ===== -->
+<aside class="hidden md:flex flex-col bg-side/95 backdrop-blur-sm border-r border-white/10 sticky top-0 h-screen">
+<!-- Topo da sidebar: botões de menu e configurações -->
+<div class="px-4 pt-3 pb-2 flex items-center justify-between">
+<button aria-label="Abrir menu" class="icon-btn focus-ring">
+<svg aria-hidden="true" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path>
+</svg>
+</button>
+<button aria-label="Preferências" class="icon-btn focus-ring">
+<svg aria-hidden="true" fill="none" height="18" viewbox="0 0 24 24" width="18">
+<circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.4"></circle>
+<path d="M19.4 15a1.6 1.6 0 0 0 .32 1.76l.08.1a1.9 1.9 0 0 1-2.69 2.69l-.1-.08A1.6 1.6 0 0 0 15 19.4l-.1.04a1.6 1.6 0 0 0-1 1.46V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-1-1.46l-.1-.04a1.6 1.6 0 0 0-1.76-.32l-.1.08a1.9 1.9 0 0 1-2.69-2.69l.08-.1A1.6 1.6 0 0 0 4.6 17l-.04-.1a1.6 1.6 0 0 0-1.46-1H3a2 2 0 0 1 0-4h.1a1.6 1.6 0 0 0 1.46-1l.04-.1a1.6 1.6 0 0 0-.32-1.76l-.08-.1A1.9 1.9 0 0 1 4.89 4.1l.1.08A1.6 1.6 0 0 0 7 4.6l.1-.04a1.6 1.6 0 0 0 1-1.46V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 1 1.46l.1.04a1.6 1.6 0 0 0 1.76.32l.1-.08A1.9 1.9 0 1 1 19.11 6l-.08.1A1.6 1.6 0 0 0 19.4 9l.04.1c.2.43.62.74 1.1.8H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.46 1l-.04.1Z" opacity=".38" stroke="currentColor" stroke-width="1.2"></path>
+</svg>
+</button>
+</div>
+<!-- Busca -->
+<div class="px-3">
+<label class="sr-only" for="sidebar-search">Buscar</label>
+<div class="flex items-center gap-2 surface bd rounded-xl px-3 h-10">
+<svg aria-hidden="true" class="text-white/70" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path>
+</svg>
+<input class="flex-1 bg-transparent text-white/90 placeholder-white/55 text-sm focus:outline-none" id="sidebar-search" placeholder="Buscar Ctrl+K"/>
+</div>
+</div>
+<!-- Navegação e listas -->
+<nav class="mt-4 px-2 text-sm thin-scroll overflow-y-auto">
+<!-- Links principais -->
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/5 text-white" href="index.html">
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg>
+                Bate‑papo
+              </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16"><path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 1 0-6 0v4a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="1.6"></path><path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path></svg>
+                Voz
+              </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16"><rect height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" width="7" x="4" y="4"></rect><rect height="7" rx="1.5" stroke="currentColor" stroke-width="1.6" width="7" x="13" y="13"></rect><rect height="7" opacity=".55" rx="1.5" stroke="currentColor" stroke-width="1.6" width="7" x="13" y="4"></rect><rect height="7" opacity=".55" rx="1.5" stroke="currentColor" stroke-width="1.6" width="7" x="4" y="13"></rect></svg>
+                Galeria
+                <span class="ml-auto h-2 w-2 rounded-full bg-brand"></span>
+</a>
+</li>
+</ul>
+<!-- Módulos -->
+<div class="mt-5 px-1 text-white/60 uppercase tracking-wide text-[11px]">Módulos</div>
+<ul class="mt-2 space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="imagem.html">
+<!-- Ícone Imagem -->
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<rect height="14" rx="2" stroke="currentColor" stroke-width="1.6" width="18" x="3" y="4"></rect>
+<path d="M5 16l4-5 4 5 6-7 4 7" opacity=".6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+                Imagem
+              </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="video.html">
+<!-- Ícone Vídeo -->
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<rect height="14" rx="2" stroke="currentColor" stroke-width="1.6" width="14" x="3" y="4"></rect>
+<path d="M10 9l5 3.5-5 3.5V9z" fill="currentColor"></path>
+</svg>
+                Vídeo
+              </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="audio-fala.html">
+<!-- Ícone Áudio &amp; Fala -->
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 1 0-6 0v4a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="1.6"></path>
+<path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path>
+</svg>
+                Áudio &amp; Fala
+              </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="marketing.html">
+<!-- Ícone Marketing -->
+<svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<path d="M4 10h4l7-4v12l-7-4H4v-4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+<path d="M15 9l5-3v12l-5-3V9Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path>
+</svg>
+                Marketing
+              </a>
+</li>
+</ul>
+<!-- Projetos -->
+<div class="mt-5 px-1 text-white/60 uppercase tracking-wide text-[11px]">Projetos</div>
+<ul class="mt-2 space-y-1">
+<li><a class="flex items-center gap-3 px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href=""><svg aria-hidden="true" fill="none" height="16" viewbox="0 0 24 24" width="16"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path></svg>Novo projeto</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/60 hover:bg-white/5" href="">Ver todos</a></li>
+</ul>
+<!-- Histórico -->
+<div class="mt-5 px-1 text-white/60 uppercase tracking-wide text-[11px]">Histórico</div>
+<ul class="mt-2 space-y-1">
+<li class="px-3 py-1 text-[11px] text-white/50">October</li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Últimas notícias: política, sa...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Design de Páginas Marketin...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">React Native Web IMC Calcu...</a></li>
+<li class="px-3 pt-2 text-[11px] text-white/50">September</li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Documentação Corporativa...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Grok: tarefas, projetos e su...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">React Native App Interface F...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Análise Humana com Excel...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Dominando Lógica JavaScript...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Edição de imagem: análise e...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Estruturando HTML para La...</a></li>
+<li><a class="block px-3 py-2 rounded-xl text-white/85 hover:bg-white/5" href="">Ver todos</a></li>
+</ul>
+<!-- Rodapé da sidebar -->
+<div class="mt-auto p-3 text-right text-[12px] text-white/60">Privado</div>
+</nav>
+<!-- Botão de alternância de tema (sol/lua) -->
+<div class="px-3 pb-4 flex justify-center">
+<button aria-label="Alternar tema" class="theme-toggle focus-ring" id="theme-toggle">
+<!-- Ícone Sol -->
+<svg aria-hidden="true" class="icon-sun" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<circle cx="12" cy="12" r="3.3" stroke="currentColor" stroke-width="1.5"></circle>
+<path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+<!-- Ícone Lua -->
+<svg aria-hidden="true" class="icon-moon" fill="none" height="16" viewbox="0 0 24 24" width="16">
+<path d="M21 12.79A9 9 0 0 1 11.21 3a7 7 0 1 0 9.79 9.79Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+<span class="knob"></span>
+</button>
+</div>
+</aside>
+<!-- /SIDEBAR -->
+<!-- ===== TEXTO CENTRAL ===== -->
+<main class="tts-main">
+<header class="tts-topbar">
+<div class="flex items-center gap-3">
+<img alt="logo" class="h-9 w-9 rounded-full object-cover" src="AI.jpg"/>
+<div>
+<p class="text-xs text-white/40">All-in-One AI</p>
+<h1 class="text-sm font-semibold">Áudio &amp; Fala</h1>
+</div>
+</div>
+<button class="tts-generate-btn" id="tts-generate">
+<span>Gerar Áudio</span>
+<span class="text-xs bg-white/10 px-2 py-0.5 rounded-full">200</span>
+</button>
+</header>
+<section class="tts-editor-wrap">
+<textarea class="tts-editor" placeholder="Comece a digitar aqui ou cole qualquer texto que você queira transformar em fala realista..."></textarea>
+<div class="tts-chips">
+<button class="chip"><i class="fa-solid fa-book-open"></i> Narre uma história</button>
+<button class="chip"><i class="fa-solid fa-face-grin-squint"></i> Conte uma piada boba</button>
+<button class="chip"><i class="fa-solid fa-bullhorn"></i> Grave um anúncio</button>
+<button class="chip"><i class="fa-solid fa-language"></i> Fale em diferentes idiomas</button>
+<button class="chip"><i class="fa-solid fa-film"></i> Dirija uma cena dramática de filme</button>
+<button class="chip"><i class="fa-solid fa-gamepad"></i> Ouça um personagem de videogame</button>
+<button class="chip"><i class="fa-solid fa-podcast"></i> Apresente seu podcast</button>
+</div>
+</section>
+</main>
+<!-- ===== BARRA DE PERSONALIZAÇÃO ===== -->
+<aside class="tts-side">
+<!-- Voz -->
+<div class="side-block">
+<div class="side-mini">Voz</div>
+<button class="side-select w-full" type="button">
+<span class="avatar-wrap">
+<video autoplay="" class="avatar-video" loop="" muted="" playsinline="" src="Ar.mp4"></video>
+</span>
+<span class="side-select-label">Rachel</span>
+<i class="fa-solid fa-chevron-right"></i>
+</button>
+</div>
+<!-- Modelo -->
+<div class="side-block model-block">
+<div class="side-mini">Modelo</div>
+<div class="model-stage">
+<!-- fundo -->
+<div class="model-bg">
+<video autoplay="" class="model-bg-video" loop="" muted="" playsinline="" src="vídeo.mp4"></video>
+<span class="model-bg-sheen"></span>
+<!-- linha inferior (texto + mini-card preto) -->
+<div class="model-bg-row">
+<div class="model-bg-note">
+<span class="dot-sm"></span>
+<span class="note-text">Text to Speech mais expressivo</span>
+</div>
+<button class="model-beta" id="try-v3" type="button">Experimente v3 (alpha)</button>
+</div>
+</div>
+<!-- card real -->
+<button aria-label="Selecionar modelo" class="model-main overlay" id="model-btn" type="button">
+<span class="badge">v2</span>
+<span class="model-name" id="model-label">Eleven Multilingual v2</span>
+<i class="fa-solid fa-chevron-right"></i>
+</button>
+</div>
+</div>
+<!-- Sliders -->
+<div class="side-block">
+<div class="side-mini">Velocidade</div>
+<div class="range-header"><span>Mais devagar</span><span>Mais rápido</span></div>
+<input class="range" data-default="55" max="100" min="0" type="range" value="55"/>
+</div>
+<div class="side-block">
+<div class="side-mini">Estabilidade</div>
+<div class="range-header"><span>Mais variável</span><span>Mais estável</span></div>
+<input class="range" data-default="38" max="100" min="0" type="range" value="38"/>
+</div>
+<div class="side-block">
+<div class="side-mini">Similaridade</div>
+<div class="range-header"><span>Baixo</span><span>Alto</span></div>
+<input class="range" data-default="75" max="100" min="0" type="range" value="75"/>
+</div>
+<div class="side-block">
+<div class="side-mini">Exagero de estilo</div>
+<div class="range-header"><span>Nenhum</span><span>Exagerado</span></div>
+<input class="range" data-default="8" max="100" min="0" type="range" value="8"/>
+</div>
+<!-- linha final: toggle alinhado + botão textual de reset -->
+<div class="side-row">
+<label class="switch">
+<input checked="" id="boost-toggle" type="checkbox"/>
+<span aria-hidden="true" class="slider"></span>
+<span class="switch-label">Aumento de volume do alto-falante</span>
+</label>
+<button class="reset-btn" id="reset-values" title="Redefinir valores" type="button">
+<span class="icon-circle"><i class="fa-solid fa-rotate-right"></i></span>
+<span>Redefinir valores</span>
+</button>
+</div>
+</aside>
+<!-- Voice Panel Injected -->
+<div id="voice-panel" class="voice-panel hidden">
+  <div class="vp-header"><button id="vp-back">←</button>Escolher uma voz</div>
+  <div class="vp-card">Painel de Voz carregado</div>
+</div>
+
+</div>
+<script src="audio-fala.js"></script>
+</body>
+</html>
